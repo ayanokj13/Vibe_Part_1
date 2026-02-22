@@ -1,0 +1,153 @@
+{
+  "last_node_id": 952,
+  "last_link_id": 200,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [50, 50],
+      "size": [315, 314],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [{ "name": "IMAGE", "type": "IMAGE", "links": [10] }],
+      "title": "Input Product Image",
+      "properties": { "Node name for S&R": "LoadImage" },
+      "widgets_values": ["serum_img5.png", "image"]
+    },
+    {
+      "id": 100,
+      "type": "LoadImage",
+      "pos": [1100, -400],
+      "size": [315, 314],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [{ "name": "IMAGE", "type": "IMAGE", "links": [150] }],
+      "title": "Fetch Background from Drive",
+      "properties": { "Node name for S&R": "LoadImage" },
+      "widgets_values": ["Background_Asset_00001_.png", "image"]
+    },
+    {
+      "id": 92,
+      "type": "RemBGSession+",
+      "pos": [400, 50],
+      "size": [300, 100],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [{ "name": "REMBG_SESSION", "type": "REMBG_SESSION", "links": [103] }],
+      "properties": { "Node name for S&R": "RemBGSession+" },
+      "widgets_values": ["u2net: general purpose", "CPU"]
+    },
+    {
+      "id": 3,
+      "type": "ImageRemoveBackground+",
+      "pos": [400, 200],
+      "size": [315, 100],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        { "name": "rembg_session", "type": "REMBG_SESSION", "link": 103 },
+        { "name": "image", "type": "IMAGE", "link": 10 }
+      ],
+      "outputs": [
+        { "name": "IMAGE", "type": "IMAGE", "links": [80] },
+        { "name": "MASK", "type": "MASK", "links": [83] }
+      ],
+      "properties": { "Node name for S&R": "ImageRemoveBackground+" },
+      "widgets_values": []
+    },
+    {
+      "id": 65,
+      "type": "ImageResize+",
+      "pos": [750, 200],
+      "size": [315, 218],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [{ "name": "image", "type": "IMAGE", "link": 80 }],
+      "outputs": [{ "name": "IMAGE", "type": "IMAGE", "links": [82] }],
+      "title": "Resize Product",
+      "properties": { "Node name for S&R": "ImageResize+" },
+      "widgets_values": [550, 550, "bicubic", "pad", "always", false]
+    },
+    {
+      "id": 10,
+      "type": "ImageCompositeMasked",
+      "pos": [1500, 50],
+      "size": [315, 150],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        { "name": "destination", "type": "IMAGE", "link": 150 },
+        { "name": "source", "type": "IMAGE", "link": 82 },
+        { "name": "mask", "type": "MASK", "link": 83 }
+      ],
+      "outputs": [{ "name": "IMAGE", "type": "IMAGE", "links": [180] }],
+      "title": "Mathematical Pasting",
+      "properties": { "Node name for S&R": "ImageCompositeMasked" },
+      "widgets_values": [109, 397, false]
+    },
+    {
+      "id": 950,
+      "type": "CR Overlay Text",
+      "pos": [1850, 50],
+      "size": [315, 396],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [{ "name": "image", "type": "IMAGE", "link": 180 }],
+      "outputs": [{ "name": "IMAGE", "type": "IMAGE", "links": [181] }],
+      "title": "Add Top Text",
+      "properties": { "Node name for S&R": "CR Overlay Text" },
+      "widgets_values": ["ESTEE LAUDER", "impact.ttf", 85, "white", "top", "center", 40, 0, 0, 0, 0, "text center", "#000000"]
+    },
+    {
+      "id": 951,
+      "type": "CR Overlay Text",
+      "pos": [2200, 50],
+      "size": [315, 396],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [{ "name": "image", "type": "IMAGE", "link": 181 }],
+      "outputs": [{ "name": "IMAGE", "type": "IMAGE", "links": [182] }],
+      "title": "Add Bottom Text",
+      "properties": { "Node name for S&R": "CR Overlay Text" },
+      "widgets_values": ["Unlock Your Youthful Glow", "YoungSerif-Regular.ttf", 55, "white", "center", "center", 40, 0, 0, 550, 0, "text center", "#000000"]
+    },
+    {
+      "id": 11,
+      "type": "SaveImage",
+      "pos": [2550, 50],
+      "size": [315, 270],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [{ "name": "images", "type": "IMAGE", "link": 182 }],
+      "properties": { "Node name for S&R": "SaveImage" },
+      "widgets_values": ["Final_Ad_"]
+    }
+  ],
+  "links": [
+    [10, 1, 0, 3, 1, "IMAGE"],
+    [103, 92, 0, 3, 0, "REMBG_SESSION"],
+    [80, 3, 0, 65, 0, "IMAGE"],
+    [83, 3, 1, 10, 2, "MASK"],
+    [82, 65, 0, 10, 1, "IMAGE"],
+    [150, 100, 0, 10, 0, "IMAGE"],
+    [180, 10, 0, 950, 0, "IMAGE"],
+    [181, 950, 0, 951, 0, "IMAGE"],
+    [182, 951, 0, 11, 0, "IMAGE"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}
